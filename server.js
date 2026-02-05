@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 import connectDB from "./database/connectDB.js"
 import userRouter from './routes/user.route.js'
 import cors from 'cors'
+import chatrouter from "./routes/chat.route.js";
 
 
 dotenv.config()
@@ -22,6 +23,7 @@ app.get('/' , (req, res) => {
 })
 
 app.use('/api/v1',userRouter)
+app.use('/api/v1',chatrouter)
 
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
